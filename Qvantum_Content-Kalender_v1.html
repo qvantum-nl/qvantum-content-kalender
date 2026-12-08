@@ -52,6 +52,21 @@ body { font-family: 'Host Grotesk', Arial, Helvetica, sans-serif; font-weight: 4
 
 /* POOL VIEW */
 .pool-theme-group { margin-bottom: 24px; }
+.pc-tag.pc-sub { background: var(--q-beige); color: var(--q-off-black); }
+.theme-block { background: var(--q-white); border: 1px solid var(--q-beige); border-radius: var(--radius-lg); padding: 12px 16px; margin-bottom: 12px; }
+.theme-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+.theme-row.theme-sub { padding-left: 24px; }
+.theme-input { flex: 1 1 240px; min-width: 0; font-family: inherit; font-size: 0.8rem; padding: 6px 10px; border: 1px solid var(--q-beige); border-radius: var(--radius); color: var(--q-off-black); background: var(--q-white); }
+.theme-main .theme-input { font-weight: 700; font-size: 0.9rem; }
+.theme-input.theme-en { flex: 1 1 200px; color: var(--q-brown); }
+.theme-count { min-width: 64px; font-size: 0.7rem; font-weight: 600; color: var(--q-brown); text-align: right; }
+.theme-add-sub { margin: 6px 0 0 24px; }
+.theme-block .pc-btn:disabled { opacity: 0.35; cursor: default; }
+.themes-assign-title { font-size: 0.95rem; font-weight: 700; margin: 28px 0 10px; color: var(--q-off-black); }
+.assign-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--q-beige); font-size: 0.8rem; }
+.assign-row .assign-title { flex: 1 1 auto; cursor: pointer; }
+.assign-row .assign-old { font-size: 0.7rem; color: var(--q-brown); min-width: 160px; }
+.assign-row select { font-family: inherit; font-size: 0.75rem; padding: 4px 8px; border: 1px solid var(--q-beige); border-radius: var(--radius); max-width: 320px; }
 .pool-theme-header { display: flex; align-items: baseline; gap: 10px; margin: 16px 0 10px 0; padding-bottom: 6px; border-bottom: 1px solid var(--q-beige); }
 .pool-theme-header h3 { font-size: 0.95rem; font-weight: 700; color: var(--q-off-black); }
 .pool-theme-header .pool-theme-count { font-size: 0.7rem; color: var(--q-brown); font-weight: 600; }
@@ -63,8 +78,8 @@ body { font-family: 'Host Grotesk', Arial, Helvetica, sans-serif; font-weight: 4
 .pool-card .pc-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.65rem; color: var(--q-brown); margin-bottom: 8px; }
 .pool-card .pc-meta .pc-tag { padding: 1px 7px; background: var(--q-off-white); border-radius: 8px; }
 .pool-card .pc-actions { display: flex; gap: 6px; margin-top: 4px; }
-.pool-card .pc-btn { font-size: 0.65rem; font-weight: 600; padding: 4px 10px; border-radius: var(--radius); border: 1px solid var(--q-beige); background: var(--q-white); color: var(--q-brown); cursor: pointer; }
-.pool-card .pc-btn:hover { background: var(--q-off-white); color: var(--q-off-black); }
+.pool-card .pc-btn, .theme-block .pc-btn { font-size: 0.65rem; font-weight: 600; padding: 4px 10px; border-radius: var(--radius); border: 1px solid var(--q-beige); background: var(--q-white); color: var(--q-brown); cursor: pointer; }
+.pool-card .pc-btn:hover, .theme-block .pc-btn:hover:not(:disabled) { background: var(--q-off-white); color: var(--q-off-black); }
 .pool-card .pc-btn.pc-btn-primary { background: var(--q-brown); color: var(--q-white); border-color: var(--q-brown); }
 .pool-card .pc-btn.pc-btn-primary:hover { background: var(--q-off-black); border-color: var(--q-off-black); }
 .pool-empty { padding: 40px; text-align: center; color: var(--q-brown); font-size: 0.85rem; }
@@ -441,6 +456,7 @@ body { font-family: 'Host Grotesk', Arial, Helvetica, sans-serif; font-weight: 4
   <nav class="tab-bar">
     <button class="tab-btn active" data-tab="calendar">Content Kalender</button>
     <button class="tab-btn" data-tab="pool">Ideeën <span class="tab-count" id="poolCount">0</span></button>
+    <button class="tab-btn" data-tab="themes">Thema's</button>
     <button class="tab-btn" data-tab="platforms">Mediaplatformen</button>
     <button class="tab-btn" data-tab="events">Evenementen</button>
   </nav>
@@ -497,6 +513,15 @@ body { font-family: 'Host Grotesk', Arial, Helvetica, sans-serif; font-weight: 4
       </div>
       <div class="info-banner"><strong>Pool:</strong> ideeën zonder datum. Een idee in de pool is geen commitment — alleen iets om later op te pakken. Plan een idee in via "Plan in" of door een datum in te vullen; het verschijnt dan op de kalender als Gepland.</div>
       <div id="poolContainer"></div>
+    </div>
+
+    <!-- THEMES TAB (thema's en subthema's, door het team te beheren) -->
+    <div id="tab-themes" class="tab-content">
+      <div class="section-header"><h2 id="themesTitle">Thema's</h2></div>
+      <div class="info-banner" id="themesIntro"></div>
+      <div id="themesContainer"></div>
+      <h3 class="themes-assign-title" id="themesAssignTitle"></h3>
+      <div id="themesAssignContainer"></div>
     </div>
 
     <!-- PLATFORMS TAB -->
@@ -587,7 +612,10 @@ body { font-family: 'Host Grotesk', Arial, Helvetica, sans-serif; font-weight: 4
       <div class="form-group"><label>Week (optioneel)</label><input type="text" id="fieldWeek" placeholder="bijv. Week 14"></div>
     </div>
     <div class="form-group" id="eindDatumGroup" style="display:none"><label>Einddatum (meerdaags event)</label><input type="date" id="fieldEindDatum"></div>
-    <div class="form-group"><label>Thema / campagne</label><input type="text" id="fieldThema" placeholder="bijv. QG Launch, Energieplanologie"></div>
+    <div class="form-row">
+      <div class="form-group"><label>Thema</label><select id="fieldThema" onchange="populateSubthemaSelect('')"></select></div>
+      <div class="form-group"><label>Subthema</label><select id="fieldSubthema"></select></div>
+    </div>
     <div class="form-row">
       <div class="form-group"><label>Type activiteit</label>
         <select id="fieldType" onchange="toggleCaseStudy(); toggleEindDatum()"><option value="LinkedIn post">LinkedIn post</option><option value="Case study">Case study</option><option value="Rondetafel">Rondetafel</option><option value="Artikel">Artikel</option><option value="Nieuwsbrief">Nieuwsbrief</option><option value="Beurs / event">Beurs / event</option><option value="Webinar">Webinar</option><option value="Vakpublicatie">Vakpublicatie</option><option value="Website">Website</option></select>
@@ -725,7 +753,18 @@ let lang = 'nl';
 const T = {
   nl: {
     subtitle: 'Content Kalender 2026 - 2027',
-    tabCalendar: 'Content Kalender', tabPool: 'Ideeën', tabPlatforms: 'Mediaplatformen', tabEvents: 'Evenementen',
+    tabCalendar: 'Content Kalender', tabPool: 'Ideeën', tabPlatforms: 'Mediaplatformen', tabEvents: 'Evenementen', tabThemes: "Thema's",
+    themesTitle: "Thema's en subthema's",
+    themesIntro: "<strong>Thema's:</strong> deze lijst is van het team. Pas een naam aan en hij verandert ook op alle items met dat thema. De Engelse naam is voor de Engelse weergave. Verwijder je een thema of subthema, dan houden de items de oude naam tot je ze hieronder opnieuw toedeelt.",
+    themeAdd: 'Hoofdthema toevoegen', themeAddSub: 'Subthema toevoegen', themeDelete: 'Verwijderen',
+    themeEnPh: 'Engelse naam', themeItems: 'items', themeExists: 'Die naam bestaat al.',
+    themeNewName: 'Naam van het nieuwe hoofdthema:', subNewName: 'Naam van het nieuwe subthema:',
+    themeDeleteConfirm: 'Thema "{n}" verwijderen? {c} item(s) houden de oude naam en komen onder "Nog toe te delen".',
+    subDeleteConfirm: 'Subthema "{n}" verwijderen? {c} item(s) houden de oude naam en komen onder "Nog toe te delen".',
+    assignTitle: 'Nog toe te delen', assignNone: 'Alle open items hebben een thema en subthema uit de lijst.',
+    assignChoose: '— kies thema —', assignOld: 'nu:',
+    lblSubtheme: 'Subthema', chooseTheme: '— kies thema —', noSubtheme: '— geen subthema —',
+    oldSuffix: '(oud)', oldThemes: "Oude thema's",
     weekView: 'Weekweergave', cardView: 'Kaarten', newItem: '+ Nieuw item',
     allChannels: 'Alle kanalen', allAuthors: 'Alle auteurs', allThemes: "Alle thema's",
     allStatuses: 'Alle statussen', allTypes: 'Alle types',
@@ -738,7 +777,7 @@ const T = {
     textPlaceholderLong: 'Schrijf hier de volledige post/artikel tekst...',
     // Modal
     modalNew: 'Nieuw content item', modalEdit: 'Item bewerken',
-    lblDate: 'Datum', lblEndDate: 'Einddatum (meerdaags event)', lblWeek: 'Week (optioneel)', lblTheme: 'Thema / campagne',
+    lblDate: 'Datum', lblEndDate: 'Einddatum (meerdaags event)', lblWeek: 'Week (optioneel)', lblTheme: 'Thema',
     lblType: 'Type activiteit', lblChannel: 'Kanaal', lblAuthor: 'Auteur / account',
     lblStatus: 'Status', lblDesc: 'Korte omschrijving', lblDescEn: 'Engelse omschrijving (EN-weergave en CAB)', lblContent: 'Content tekst (volledige post / artikel)',
     lblMatrix: 'Matrix-cel', phMatrix: 'Kies een cel (optioneel)',
@@ -792,7 +831,18 @@ const T = {
   },
   en: {
     subtitle: 'Content Calendar 2026 - 2027',
-    tabCalendar: 'Content Calendar', tabPool: 'Ideas', tabPlatforms: 'Media Platforms', tabEvents: 'Events',
+    tabCalendar: 'Content Calendar', tabPool: 'Ideas', tabPlatforms: 'Media Platforms', tabEvents: 'Events',  tabThemes: 'Themes',
+    themesTitle: 'Themes and subthemes',
+    themesIntro: '<strong>Themes:</strong> this list belongs to the team. Rename a theme and it changes on every item that uses it. The English name is used in the English view. Delete a theme or subtheme and its items keep the old name until you assign them again below.',
+    themeAdd: 'Add main theme', themeAddSub: 'Add subtheme', themeDelete: 'Delete',
+    themeEnPh: 'English name', themeItems: 'items', themeExists: 'That name already exists.',
+    themeNewName: 'Name of the new main theme:', subNewName: 'Name of the new subtheme:',
+    themeDeleteConfirm: 'Delete theme "{n}"? {c} item(s) keep the old name and appear under "Still to assign".',
+    subDeleteConfirm: 'Delete subtheme "{n}"? {c} item(s) keep the old name and appear under "Still to assign".',
+    assignTitle: 'Still to assign', assignNone: 'Every open item has a theme and subtheme from the list.',
+    assignChoose: '— choose theme —', assignOld: 'now:',
+    lblSubtheme: 'Subtheme', chooseTheme: '— choose theme —', noSubtheme: '— no subtheme —',
+    oldSuffix: '(old)', oldThemes: 'Old themes',
     weekView: 'Week view', cardView: 'Cards', newItem: '+ New item',
     allChannels: 'All channels', allAuthors: 'All authors', allThemes: 'All themes',
     allStatuses: 'All statuses', allTypes: 'All types',
@@ -805,7 +855,7 @@ const T = {
     textPlaceholderLong: 'Write the full post/article text here...',
     // Modal
     modalNew: 'New content item', modalEdit: 'Edit item',
-    lblDate: 'Date', lblEndDate: 'End date (multi-day event)', lblWeek: 'Week (optional)', lblTheme: 'Theme / campaign',
+    lblDate: 'Date', lblEndDate: 'End date (multi-day event)', lblWeek: 'Week (optional)', lblTheme: 'Theme',
     lblType: 'Activity type', lblChannel: 'Channel', lblAuthor: 'Author / account',
     lblStatus: 'Status', lblDesc: 'Short description', lblDescEn: 'English description (EN view and CAB)', lblContent: 'Content text (full post / article)',
     lblMatrix: 'Matrix cell', phMatrix: 'Choose a cell (optional)',
@@ -891,9 +941,84 @@ const VALUE_EN = {
   },
   auteur: { 'Qvantum NL bedrijfspagina': 'Qvantum NL company page' },
 };
+/* THEMA'S EN SUBTHEMA'S
+   The team edits this list in the "Thema's" tab. It is stored in Firestore
+   (meta/themes) so everyone sees the same list; DEFAULT_THEMES is only the start
+   when nothing has been saved yet. Items keep the Dutch names in `thema` and
+   `subthema`; renaming in the tab renames them on every item as well. */
+const DEFAULT_THEMES = [
+  { naam: 'Projecten & referentiecases', naamEn: 'Projects & reference cases', sub: [
+    { naam: 'Uitgelicht project', naamEn: 'Featured project' },
+    { naam: 'Doorgerekend met Q-tools', naamEn: 'Calculated with Q-tools' },
+    { naam: 'Starten met Qvantum (ontwerpfase)', naamEn: 'Getting started with Qvantum (design phase)' },
+    { naam: 'Toepassing per gebouwtype', naamEn: 'Application by building type' },
+    { naam: 'Pilots en meetresultaten', naamEn: 'Pilots and measured results' },
+  ]},
+  { naam: 'Product deep dives', naamEn: 'Product deep dives', sub: [
+    { naam: 'Zo werkt het: de basis', naamEn: 'How it works: the basics' },
+    { naam: 'Thermische batterij en opslag', naamEn: 'Thermal battery and storage' },
+    { naam: 'Slim aanstuurbaar', naamEn: 'Smart control' },
+    { naam: 'Zonder buitenunit: stil en compact', naamEn: 'No outdoor unit: quiet and compact' },
+    { naam: 'Elke bron, ook koelen', naamEn: 'Any source, cooling included' },
+    { naam: 'Installatie, prefab en service', naamEn: 'Installation, prefab and service' },
+    { naam: 'Nieuwe modellen', naamEn: 'New models' },
+  ]},
+  { naam: 'Product in het energiesysteem', naamEn: 'The product in the energy system', sub: [
+    { naam: 'Connectiviteit met andere systemen', naamEn: 'Connectivity with other systems' },
+    { naam: 'Fleet management', naamEn: 'Fleet management' },
+    { naam: 'De softwarelaag', naamEn: 'The software layer' },
+    { naam: 'Flexibiliteit en netcongestie', naamEn: 'Flexibility and grid congestion' },
+    { naam: 'Bronnetten, ZLT en collectief', naamEn: 'Source networks, ambient loops and collective systems' },
+    { naam: 'Normering en subsidie', naamEn: 'Standards and subsidies' },
+  ]},
+  { naam: 'Release notes en updates', naamEn: 'Release notes and updates', sub: [
+    { naam: 'Firmware', naamEn: 'Firmware' },
+    { naam: 'Display', naamEn: 'Display' },
+    { naam: 'App', naamEn: 'App' },
+    { naam: 'Q-tools', naamEn: 'Q-tools' },
+    { naam: 'Kwartaalnieuwsbrief', naamEn: 'Quarterly newsletter' },
+  ]},
+  { naam: 'Campagnes en events', naamEn: 'Campaigns and events', sub: [
+    { naam: 'Installateurs', naamEn: 'Installers' },
+    { naam: 'Beurzen en events', naamEn: 'Trade shows and events' },
+    { naam: 'Bedrijfsnieuws', naamEn: 'Company news' },
+  ]},
+];
+const THEMES_LS_KEY = 'qvantum-themes-v1';
+const SUB_SEP = '\u001f';
+let themes = (() => {
+  try { const s = JSON.parse(localStorage.getItem(THEMES_LS_KEY)); if (Array.isArray(s) && s.length) return s; } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_THEMES));
+})();
+function findTheme(naam) { return naam ? themes.find(th => th.naam === naam) : undefined; }
+function themeHasSub(themaNaam, subNaam) {
+  const th = findTheme(themaNaam);
+  return !!(th && (th.sub || []).some(s => s.naam === subNaam));
+}
+/* Called by the Firebase module with the shared list (first load and live updates). */
+window.__setThemes = (list) => {
+  if (!Array.isArray(list) || !list.length) return;
+  themes = list;
+  localStorage.setItem(THEMES_LS_KEY, JSON.stringify(themes));
+  if (window.__initAppCalled) refreshThemeUI();
+};
+function saveThemes() {
+  localStorage.setItem(THEMES_LS_KEY, JSON.stringify(themes));
+  if (window.__qvantumThemesSync) window.__qvantumThemesSync(themes);
+}
+
 function tv(kind, value, lng) {
   if ((lng || lang) !== 'en' || !value) return value || '';
+  if (kind === 'thema') { const th = findTheme(value); if (th && th.naamEn) return th.naamEn; }
+  if (kind === 'subthema') {
+    for (const th of themes) { const sb = (th.sub || []).find(x => x.naam === value); if (sb && sb.naamEn) return sb.naamEn; }
+  }
   return (VALUE_EN[kind] && VALUE_EN[kind][value]) || value;
+}
+/* "Thema › Subthema" for cards and notifications. */
+function themaLabel(item, lng) {
+  const a = tv('thema', item.thema, lng);
+  return item.subthema ? a + ' \u203a ' + tv('subthema', item.subthema, lng) : a;
 }
 function hasFreshEn(item) {
   return !!(item && item.omschrijvingEn && item.omschrijvingEn.trim() && item.omschrijvingEnBron === item.omschrijving);
@@ -1157,6 +1282,9 @@ function renderAllUI() {
   if (tabByKey('pool')) tabByKey('pool').innerHTML = `${t('tabPool')} <span class="tab-count" id="poolCount">${getPoolItems().length}</span>`;
   if (tabByKey('platforms')) tabByKey('platforms').textContent = t('tabPlatforms');
   if (tabByKey('events')) tabByKey('events').textContent = t('tabEvents');
+  if (tabByKey('themes')) tabByKey('themes').textContent = t('tabThemes');
+  if (document.getElementById('fieldThema')) populateThemaSelect(document.getElementById('fieldThema').value, document.getElementById('fieldSubthema').value);
+  renderThemes();
   // View toggle
   document.querySelectorAll('.view-toggle-btn').forEach(b => {
     b.textContent = b.dataset.view === 'week' ? t('weekView') : t('cardView');
@@ -1210,7 +1338,7 @@ function renderAllUI() {
   // Modal labels
   document.querySelectorAll('.modal .form-group label').forEach(lbl => {
     const map = { 'Datum':'lblDate','Date':'lblDate', 'Einddatum (meerdaags event)':'lblEndDate','End date (multi-day event)':'lblEndDate', 'Week (optioneel)':'lblWeek','Week (optional)':'lblWeek',
-      'Thema / campagne':'lblTheme','Theme / campaign':'lblTheme', 'Type activiteit':'lblType','Activity type':'lblType',
+      'Thema':'lblTheme','Theme':'lblTheme', 'Subthema':'lblSubtheme','Subtheme':'lblSubtheme', 'Type activiteit':'lblType','Activity type':'lblType',
       'Kanaal':'lblChannel','Channel':'lblChannel', 'Auteur / account':'lblAuthor','Author / account':'lblAuthor',
       'Status':'lblStatus', 'Korte omschrijving':'lblDesc','Short description':'lblDesc',
       'Engelse omschrijving (EN-weergave en CAB)':'lblDescEn','English description (EN view and CAB)':'lblDescEn',
@@ -1220,7 +1348,6 @@ function renderAllUI() {
     if (key) lbl.textContent = t(key);
   });
   document.getElementById('fieldWeek').placeholder = t('phWeek');
-  document.getElementById('fieldThema').placeholder = t('phTheme');
   document.getElementById('fieldOmschrijving').placeholder = t('phDesc');
   document.getElementById('fieldOmschrijvingEn').placeholder = t('phDescEn');
   document.getElementById('fieldContent').placeholder = t('phContent');
@@ -1877,8 +2004,18 @@ function refreshThemaFilter() {
   const cv = tSel.value;
   tSel.innerHTML = '<option value=""></option>';
   tSel.options[0].text = t('allThemes');
-  [...new Set(items.map(i => i.thema))].sort().forEach(th => { const o = document.createElement('option'); o.value = th; o.textContent = tv('thema', th); tSel.appendChild(o); });
+  themes.forEach(th => {
+    tSel.add(new Option(tv('thema', th.naam), th.naam));
+    (th.sub || []).forEach(sb => tSel.add(new Option('\u00a0\u00a0\u203a ' + tv('subthema', sb.naam), th.naam + SUB_SEP + sb.naam)));
+  });
+  const legacy = [...new Set(items.filter(i => i.status !== 'Gearchiveerd').map(i => i.thema).filter(Boolean))].filter(n => !findTheme(n)).sort();
+  if (legacy.length) {
+    const og = document.createElement('optgroup'); og.label = t('oldThemes');
+    legacy.forEach(n => og.appendChild(new Option(tv('thema', n), n)));
+    tSel.appendChild(og);
+  }
   tSel.value = cv;
+  if (tSel.value !== cv) tSel.value = '';
 }
 
 function getFilteredItems() {
@@ -1923,7 +2060,11 @@ function getFilteredItems() {
     }
     if (fK && item.kanaal !== fK) return false;
     if (fA && item.auteur !== fA) return false;
-    if (fT && item.thema !== fT) return false;
+    if (fT) {
+      const [fTh, fSub] = fT.split(SUB_SEP);
+      if (item.thema !== fTh) return false;
+      if (fSub !== undefined && item.subthema !== fSub) return false;
+    }
     if (fS && !pastDueMode && item.status !== fS) return false;
     if (fTy && item.type !== fTy) return false;
     if (fProduct === 'qg' && !item.qg) return false;
@@ -1941,6 +2082,7 @@ function getPoolItems() {
 }
 
 function renderPool() {
+  renderThemes();
   const pool = getPoolItems();
   const poolCountEl = document.getElementById('poolCount');
   if (poolCountEl) poolCountEl.textContent = pool.length;
@@ -1972,7 +2114,9 @@ function renderPool() {
     if (!groups[key]) groups[key] = [];
     groups[key].push(item);
   });
-  const sortedThemes = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length);
+  // Themes in the order of the list, old themes after them (largest first)
+  const order = k => { const i = themes.findIndex(th => th.naam === k); return i === -1 ? themes.length : i; };
+  const sortedThemes = Object.keys(groups).sort((a, b) => (order(a) - order(b)) || (groups[b].length - groups[a].length));
 
   let html = '';
   sortedThemes.forEach(thema => {
@@ -1989,6 +2133,7 @@ function renderPool() {
         <div class="pc-type">${esc(tv('type', item.type))}</div>
         <div class="pc-title">${esc(itemTitle(item))}${nlFlagHtml(item)}</div>
         <div class="pc-meta">
+          ${item.subthema ? `<span class="pc-tag pc-sub">${esc(tv('subthema', item.subthema))}</span>` : ''}
           ${item.kanaal ? `<span class="pc-tag">${esc(tv('kanaal', item.kanaal))}</span>` : ''}
           ${item.auteur ? `<span class="pc-tag">${esc(tv('auteur', item.auteur))}</span>` : ''}
           ${item.qg ? '<span class="pc-tag">QG</span>' : ''}
@@ -2179,7 +2324,7 @@ function renderWeekBlocks(weeks, itemsByDate, spanItems) {
           } else {
             html += `<div class="day-item${item.status === 'Gearchiveerd' ? ' is-archived' : ''}" style="border-left-color:${tc}">
               <div class="di-title" onclick="openModal(${item.id})">${esc(truncate(itemTitle(item), 60))}${nlFlagHtml(item)}</div>
-              <div class="di-meta"><span class="di-auteur">${esc(tv('thema', item.thema))}</span> &middot; ${esc(tv('type', item.type))} ${matrixBadgeHtml(item.matrix)}</div>
+              <div class="di-meta"><span class="di-auteur">${esc(themaLabel(item))}</span> &middot; ${esc(tv('type', item.type))} ${matrixBadgeHtml(item.matrix)}</div>
               <div class="di-status ${sc}">${esc(tStatus(item.status))}</div>
               ${linkBadgesHtml(item)}
               ${item.media && item.media.length > 0 ? `<div class="media-tags">${item.media.slice(0,3).map(m => `<span class="media-tag${PLATFORMS.find(p=>p.naam===m)?.relevantie==='hoog'?' hoog':''}">${esc(m)}</span>`).join('')}${item.media.length > 3 ? `<span class="media-tag">+${item.media.length - 3}</span>` : ''}</div>` : ''}
@@ -2246,7 +2391,7 @@ function renderCardItem(item) {
       </div>
       <div class="item-title" onclick="openModal(${item.id})"><span class="type-badge" style="background:${tc}"></span> ${esc(itemTitle(item))}${nlFlagHtml(item)}</div>
       <div class="item-meta">
-        <span class="tag">${esc(tv('thema', item.thema))}</span>
+        <span class="tag">${esc(themaLabel(item))}</span>
         <span class="tag">${esc(tv('type', item.type))}</span>
         <span class="tag">${esc(tv('auteur', item.auteur))}</span>
         ${matrixBadgeHtml(item.matrix)}
@@ -2492,7 +2637,7 @@ function generateCasePost() {
   }
   // Auto-fill thema if empty
   if (!document.getElementById('fieldThema').value.trim()) {
-    document.getElementById('fieldThema').value = 'Projecten & referentiecases';
+    populateThemaSelect('Projecten & referentiecases', '');
   }
 }
 
@@ -2501,6 +2646,148 @@ function clearCaseStudyFields() {
     document.getElementById(id).value = '';
   });
   document.getElementById('csHashtags').value = '#Qvantum #Warmtepomp #Energietransitie';
+}
+
+/* THEMA'S: keuzelijsten in het bewerkvenster */
+function populateThemaSelect(current, currentSub) {
+  const sel = document.getElementById('fieldThema');
+  sel.innerHTML = '';
+  sel.add(new Option(t('chooseTheme'), ''));
+  themes.forEach(th => sel.add(new Option(tv('thema', th.naam), th.naam)));
+  if (current && !findTheme(current)) sel.add(new Option(tv('thema', current) + ' ' + t('oldSuffix'), current));
+  sel.value = current || '';
+  populateSubthemaSelect(currentSub);
+}
+function populateSubthemaSelect(currentSub) {
+  const sel = document.getElementById('fieldSubthema');
+  const th = findTheme(document.getElementById('fieldThema').value);
+  sel.innerHTML = '';
+  sel.add(new Option(t('noSubtheme'), ''));
+  (th ? th.sub || [] : []).forEach(sb => sel.add(new Option(tv('subthema', sb.naam), sb.naam)));
+  if (currentSub && ![...sel.options].some(o => o.value === currentSub)) sel.add(new Option(tv('subthema', currentSub) + ' ' + t('oldSuffix'), currentSub));
+  sel.value = currentSub || '';
+}
+
+/* THEMA'S-TAB: beheren en toedelen */
+function refreshThemeUI() {
+  refreshThemaFilter();
+  renderCalendar();
+  renderPool(); // also re-renders the themes tab
+}
+function renderThemes() {
+  const box = document.getElementById('themesContainer');
+  if (!box) return;
+  document.getElementById('themesTitle').textContent = t('themesTitle');
+  document.getElementById('themesIntro').innerHTML = t('themesIntro');
+  document.getElementById('themesAssignTitle').textContent = t('assignTitle');
+  const open = items.filter(i => i.status !== 'Gearchiveerd');
+  const count = (th, sb) => open.filter(i => i.thema === th && (sb === undefined || i.subthema === sb)).length;
+  let html = '';
+  themes.forEach((th, ti) => {
+    html += `<div class="theme-block">
+      <div class="theme-row theme-main">
+        <input class="theme-input" value="${esc(th.naam)}" onchange="renameTheme(${ti}, -1, this.value)">
+        <input class="theme-input theme-en" value="${esc(th.naamEn || '')}" placeholder="${esc(t('themeEnPh'))}" onchange="setThemeEn(${ti}, -1, this.value)">
+        <span class="theme-count">${count(th.naam)} ${t('themeItems')}</span>
+        <button class="pc-btn" onclick="moveTheme(${ti}, -1, -1)" ${ti === 0 ? 'disabled' : ''}>\u2191</button>
+        <button class="pc-btn" onclick="moveTheme(${ti}, -1, 1)" ${ti === themes.length - 1 ? 'disabled' : ''}>\u2193</button>
+        <button class="pc-btn" onclick="deleteTheme(${ti}, -1)">${t('themeDelete')}</button>
+      </div>`;
+    const subs = th.sub || [];
+    subs.forEach((sb, si) => {
+      html += `<div class="theme-row theme-sub">
+        <input class="theme-input" value="${esc(sb.naam)}" onchange="renameTheme(${ti}, ${si}, this.value)">
+        <input class="theme-input theme-en" value="${esc(sb.naamEn || '')}" placeholder="${esc(t('themeEnPh'))}" onchange="setThemeEn(${ti}, ${si}, this.value)">
+        <span class="theme-count">${count(th.naam, sb.naam)} ${t('themeItems')}</span>
+        <button class="pc-btn" onclick="moveTheme(${ti}, ${si}, -1)" ${si === 0 ? 'disabled' : ''}>\u2191</button>
+        <button class="pc-btn" onclick="moveTheme(${ti}, ${si}, 1)" ${si === subs.length - 1 ? 'disabled' : ''}>\u2193</button>
+        <button class="pc-btn" onclick="deleteTheme(${ti}, ${si})">${t('themeDelete')}</button>
+      </div>`;
+    });
+    html += `<button class="pc-btn theme-add-sub" onclick="addTheme(${ti})">+ ${t('themeAddSub')}</button></div>`;
+  });
+  html += `<button class="btn btn-small btn-primary" onclick="addTheme(-1)">+ ${t('themeAdd')}</button>`;
+  box.innerHTML = html;
+
+  // Open items whose theme or subtheme is not (or no longer) in the list
+  const toAssign = open.filter(i => {
+    const th = findTheme(i.thema);
+    if (!th) return true;
+    if (i.subthema) return !themeHasSub(i.thema, i.subthema);
+    return (th.sub || []).length > 0;
+  }).sort((a, b) => (a.thema || '').localeCompare(b.thema || '') || (a.datum || '').localeCompare(b.datum || ''));
+  let opts = `<option value="">${esc(t('assignChoose'))}</option>`;
+  themes.forEach(th => {
+    opts += `<option value="${esc(th.naam)}">${esc(tv('thema', th.naam))}</option>`;
+    (th.sub || []).forEach(sb => { opts += `<option value="${esc(th.naam + SUB_SEP + sb.naam)}">\u00a0\u00a0\u203a ${esc(tv('subthema', sb.naam))}</option>`; });
+  });
+  const aBox = document.getElementById('themesAssignContainer');
+  aBox.innerHTML = toAssign.length ? toAssign.map(i => `<div class="assign-row">
+      <span class="assign-title" onclick="openModal(${i.id})">${esc(truncate(itemTitle(i), 110))}</span>
+      <span class="assign-old">${t('assignOld')} ${esc(themaLabel(i) || t('noTheme'))}</span>
+      <select onchange="assignTheme(${i.id}, this.value)">${opts}</select>
+    </div>`).join('') : `<div class="pool-empty">${t('assignNone')}</div>`;
+}
+function themeNode(ti, si) { return si < 0 ? themes[ti] : themes[ti].sub[si]; }
+function renameTheme(ti, si, value) {
+  const v = (value || '').trim();
+  const node = themeNode(ti, si);
+  const old = node.naam;
+  if (!v || v === old) { renderThemes(); return; }
+  const siblings = si < 0 ? themes : themes[ti].sub;
+  if (siblings.some(x => x !== node && x.naam === v)) { alert(t('themeExists')); renderThemes(); return; }
+  node.naam = v;
+  let changed = 0;
+  items.forEach(i => {
+    if (si < 0 && i.thema === old) { i.thema = v; changed++; }
+    if (si >= 0 && i.thema === themes[ti].naam && i.subthema === old) { i.subthema = v; changed++; }
+  });
+  saveThemes();
+  if (changed) saveToStorage();
+  refreshThemeUI();
+}
+function setThemeEn(ti, si, value) {
+  themeNode(ti, si).naamEn = (value || '').trim();
+  saveThemes();
+  refreshThemeUI();
+}
+function moveTheme(ti, si, dir) {
+  const list = si < 0 ? themes : themes[ti].sub;
+  const i = si < 0 ? ti : si, j = i + dir;
+  if (j < 0 || j >= list.length) return;
+  [list[i], list[j]] = [list[j], list[i]];
+  saveThemes();
+  refreshThemeUI();
+}
+function addTheme(ti) {
+  const v = (prompt(ti < 0 ? t('themeNewName') : t('subNewName')) || '').trim();
+  if (!v) return;
+  const list = ti < 0 ? themes : (themes[ti].sub = themes[ti].sub || []);
+  if (list.some(x => x.naam === v)) { alert(t('themeExists')); return; }
+  list.push(ti < 0 ? { naam: v, naamEn: '', sub: [] } : { naam: v, naamEn: '' });
+  saveThemes();
+  refreshThemeUI();
+}
+function deleteTheme(ti, si) {
+  const node = themeNode(ti, si);
+  const open = items.filter(i => i.status !== 'Gearchiveerd');
+  const c = si < 0 ? open.filter(i => i.thema === node.naam).length
+                   : open.filter(i => i.thema === themes[ti].naam && i.subthema === node.naam).length;
+  const msg = t(si < 0 ? 'themeDeleteConfirm' : 'subDeleteConfirm').replace('{n}', node.naam).replace('{c}', c);
+  if (!confirm(msg)) return;
+  if (si < 0) themes.splice(ti, 1); else themes[ti].sub.splice(si, 1);
+  saveThemes();
+  refreshThemeUI();
+}
+function assignTheme(id, value) {
+  if (!value) return;
+  const item = items.find(i => i.id === id);
+  if (!item) return;
+  const [th, sb] = value.split(SUB_SEP);
+  item.thema = th;
+  item.subthema = sb || '';
+  saveToStorage();
+  refreshThemeUI();
 }
 
 /* MODAL */
@@ -2516,7 +2803,7 @@ function openModal(id) {
     document.getElementById('fieldDatum').value = item.datum;
     document.getElementById('fieldEindDatum').value = item.eindDatum || '';
     document.getElementById('fieldWeek').value = item.week || '';
-    document.getElementById('fieldThema').value = item.thema;
+    populateThemaSelect(item.thema, item.subthema);
     document.getElementById('fieldType').value = item.type;
     document.getElementById('fieldKanaal').value = item.kanaal;
     document.getElementById('fieldMatrix').value = item.matrix || '';
@@ -2583,7 +2870,7 @@ function openModal(id) {
     document.getElementById('fieldDatum').value = defaultDate;
     document.getElementById('fieldEindDatum').value = '';
     document.getElementById('fieldWeek').value = '';
-    document.getElementById('fieldThema').value = '';
+    populateThemaSelect('', '');
     document.getElementById('fieldType').value = 'LinkedIn post';
     document.getElementById('fieldKanaal').value = 'LinkedIn — Viktor de Haan';
     document.getElementById('fieldMatrix').value = '';
@@ -2633,6 +2920,7 @@ function saveItem() {
     eindDatum: document.getElementById('fieldEindDatum').value,
     week: document.getElementById('fieldWeek').value,
     thema: document.getElementById('fieldThema').value,
+    subthema: document.getElementById('fieldSubthema').value,
     type: document.getElementById('fieldType').value,
     kanaal: document.getElementById('fieldKanaal').value,
     auteur: document.getElementById('fieldAuteur').value,
@@ -3753,6 +4041,7 @@ const TEAM_PASSWORD = 'qvantum-content-2026';
 const AUTH_FLAG_KEY = 'qvantum-firebase-auth-ok';
 const ITEMS_COLLECTION = 'content_items';
 const META_DOC = ['meta', 'counter'];
+const THEMES_DOC = ['meta', 'themes'];
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -3784,7 +4073,11 @@ async function loadInitial() {
   let firebaseNextId = 1;
   try {
     const counterSnap = await getDocs(collection(db, 'meta'));
-    counterSnap.forEach(d => { if (d.id === 'counter' && typeof d.data().value === 'number') firebaseNextId = d.data().value; });
+    counterSnap.forEach(d => {
+      if (d.id === 'counter' && typeof d.data().value === 'number') firebaseNextId = d.data().value;
+      // Shared theme list, edited in the "Thema's" tab
+      if (d.id === 'themes' && d.data().json) { try { window.__setThemes(JSON.parse(d.data().json)); } catch (e) { console.warn('Themalijst onleesbaar', e); } }
+    });
   } catch (e) { /* first-run, no counter yet */ }
 
   // First-run migration: if Firestore is empty but localStorage has items, seed Firestore
@@ -3818,6 +4111,12 @@ async function loadInitial() {
     const fresh = [];
     snap.forEach(d => fresh.push(d.data()));
     applyRemote(fresh);
+  });
+
+  // Live updates of the theme list from teammates
+  onSnapshot(doc(db, ...THEMES_DOC), (snap) => {
+    if (snap.metadata.hasPendingWrites || !snap.exists()) return;
+    try { window.__setThemes(JSON.parse(snap.data().json)); } catch (e) { console.warn('Themalijst onleesbaar', e); }
   });
 
   window.__initApp();
@@ -3932,6 +4231,18 @@ window.__qvantumFirestoreSync = async (items, nextId) => {
     setSyncStatus('ok', 'Opgeslagen');
   } catch (e) {
     console.error('Firestore sync mislukt:', e);
+    setSyncStatus('error', e.code || e.message || 'onbekende fout');
+  }
+};
+
+/* The theme list is one small document; last write wins. */
+window.__qvantumThemesSync = async (list) => {
+  setSyncStatus('saving');
+  try {
+    await setDoc(doc(db, ...THEMES_DOC), { json: JSON.stringify(list), updatedAt: new Date().toISOString() });
+    setSyncStatus('ok', 'Opgeslagen');
+  } catch (e) {
+    console.error("Thema's opslaan mislukt:", e);
     setSyncStatus('error', e.code || e.message || 'onbekende fout');
   }
 };
