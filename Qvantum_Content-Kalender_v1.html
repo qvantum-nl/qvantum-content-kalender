@@ -417,18 +417,139 @@ body { font-family: 'Host Grotesk', Arial, Helvetica, sans-serif; font-weight: 4
 .main::-webkit-scrollbar-track { background: transparent; }
 .main::-webkit-scrollbar-thumb { background: var(--q-beige); border-radius: 3px; }
 .main::-webkit-scrollbar-thumb:hover { background: var(--q-brown); }
+
+/* ============================================================
+   HQ-WEBSITESTIJL (10 dec 2026)
+   Volgt de huisstijllaag v1.7 van de NL-sites (qv-tokens.css / qv-components.css in theme qvantum-nl):
+   papier #F4F3F0, inkt #0A0A0A, grijs #5E5C58, oranje #FF8D5A alleen als accent en effen knop met tekst #232222,
+   Host Grotesk, koppen gewicht 400 met negatieve letterafstand, labels zonder hoofdletters, pilknoppen, hoeken 8/6 px,
+   geen schaduwen. Dit blok overschrijft alleen kleur en vorm; de werking van de kalender verandert niet.
+   ============================================================ */
+:root {
+  --q-off-white: #F4F3F0;
+  --q-beige: #E9E7E2;
+  --q-off-black: #0A0A0A;
+  --q-brown: #5E5C58;
+  --q-navy: #232222;
+  --q-blue: #0A0A0A;
+  --qv-accent: #FF8D5A;
+  --qv-on-accent: #232222;
+  --qv-stage-2: #DFDCD6;
+  --qv-rule: rgba(10,10,10,.14);
+  --qv-ring: rgba(255,141,90,.7);
+  --status-idee: #DFDCD6;
+  --status-gepland: #232222;
+  --status-productie: #FF8D5A;
+  --status-gepubliceerd: #4E7D5B;
+  --status-archief: #A8A59E;
+  --radius: 6px;
+  --radius-lg: 8px;
+}
+body { font-family: "Host Grotesk", "Helvetica Neue", Arial, sans-serif; background: var(--q-off-white); color: var(--q-off-black); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .section-header h2, .modal h2, .quarter-month-header, .pool-theme-header h3 { font-weight: 400; letter-spacing: -0.02em; }
+.section-header h2 { font-size: 2rem; }
+.modal h2 { font-size: 1.5rem; }
+
+/* kop en tabbladen */
+.header, .tab-bar { background: var(--q-off-white); border-bottom: 1px solid var(--qv-rule); }
+.header-subtitle { color: var(--q-brown); font-size: 0.9rem; }
+.tab-btn { text-transform: none; letter-spacing: normal; font-size: 0.9rem; font-weight: 500; color: var(--q-brown); }
+.tab-btn:hover, .tab-btn.active { color: var(--q-off-black); }
+.tab-btn.active { border-bottom-color: var(--q-off-black); }
+.tab-count { background: var(--q-beige); color: var(--q-off-black); font-weight: 500; }
+.tab-btn.active .tab-count { background: var(--q-off-black); color: var(--q-off-white); }
+
+/* labels zonder hoofdletters, zoals op de website */
+.day-header, .calendar-item .item-date, .pool-card .pc-type, .calendar-item .item-status, .day-item .di-status,
+.matrix-overview-grid .moc.col-header, .webhook-settings h4 { text-transform: none; letter-spacing: normal; }
+.day-header { font-size: 0.75rem; font-weight: 500; }
+.calendar-item .item-date { font-size: 0.8rem; font-weight: 500; }
+.pool-card .pc-type { font-size: 0.72rem; font-weight: 500; }
+.calendar-item .item-status { font-size: 0.72rem; font-weight: 500; padding: 3px 10px; border-radius: 999px; }
+.day-item .di-status { font-size: 0.65rem; font-weight: 500; padding: 1px 8px; border-radius: 999px; }
+.status-gepland, .status-gepubliceerd { color: #F4F3F0 !important; }
+.status-inproductie { color: var(--qv-on-accent) !important; }
+.status-idee, .status-gearchiveerd { color: var(--q-off-black) !important; }
+
+/* knoppen: pil, inktrand; hoofdknop effen inkt, oranje alleen effen met donkere tekst */
+.btn { border-radius: 999px; border: 1px solid var(--q-off-black); background: transparent; color: var(--q-off-black); font-weight: 500; font-size: 0.875rem; letter-spacing: normal; min-height: 40px; transition: background-color .2s, color .2s, border-color .2s; }
+.btn:hover { background: var(--q-off-black); color: var(--q-off-white); }
+.btn-primary { background: var(--q-off-black); color: var(--q-off-white); border-color: var(--q-off-black); }
+.btn-primary:hover { background: var(--qv-accent); border-color: var(--qv-accent); color: var(--qv-on-accent); }
+.btn-accent { background: var(--qv-accent); border-color: var(--qv-accent); color: var(--qv-on-accent); }
+.btn-accent:hover { background: var(--qv-accent); border-color: var(--q-off-black); color: var(--qv-on-accent); }
+.btn-small { min-height: 32px; padding: 4px 14px; font-size: 0.8rem; }
+.btn-ghost { border-color: transparent; color: var(--q-brown); }
+.btn-ghost:hover { background: var(--q-beige); color: var(--q-off-black); }
+.btn-danger { border-color: transparent; color: #B42318; }
+.btn-danger:hover { background: #FBEAE8; color: #B42318; }
+.btn-notify { background: var(--q-navy); border-radius: 999px; font-weight: 500; }
+.btn-notify.sent { background: var(--status-gepubliceerd); }
+.pool-card .pc-btn, .theme-block .pc-btn, .btn-edit-platform { border-radius: 999px; border-color: var(--qv-rule); color: var(--q-off-black); font-weight: 500; }
+.pool-card .pc-btn.pc-btn-primary { background: var(--q-off-black); border-color: var(--q-off-black); color: var(--q-off-white); }
+.pool-card .pc-btn.pc-btn-primary:hover { background: var(--qv-accent); border-color: var(--qv-accent); color: var(--qv-on-accent); }
+
+/* velden en filters */
+.filter-select, .filter-checkbox { border: 1px solid var(--qv-rule); border-radius: var(--radius); background: #FFFFFF; color: var(--q-off-black); font-weight: 400; }
+.filter-select:focus { border-color: var(--q-off-black); }
+.filter-checkbox input[type="checkbox"], .modal-check input[type="checkbox"] { accent-color: var(--q-off-black); }
+:focus-visible { outline: 2px solid var(--qv-ring); outline-offset: 2px; }
+
+/* kaarten en dagen: wit op papier, dunne lijn, geen schaduw */
+.calendar-item, .day-column, .pool-card, .modal { border-radius: var(--radius-lg); box-shadow: none; }
+.calendar-item, .pool-card { border-top: 1px solid var(--qv-rule); border-right: 1px solid var(--qv-rule); border-bottom: 1px solid var(--qv-rule); }
+.calendar-item:hover { background: #FFFFFF; border-top-color: var(--q-off-black); border-right-color: var(--q-off-black); border-bottom-color: var(--q-off-black); transform: none; }
+.pool-card:hover { box-shadow: none; transform: none; border-top-color: var(--q-off-black); border-right-color: var(--q-off-black); border-bottom-color: var(--q-off-black); }
+.calendar-item .item-title, .pool-card .pc-title, .day-item .di-title { font-weight: 500; }
+.calendar-item .item-meta .tag, .pool-card .pc-meta .pc-tag { background: var(--q-off-white); border-radius: 999px; }
+.day-column { border: 1px solid var(--qv-rule); }
+.day-column.weekend, .day-column.holiday, .day-column.out-of-month, .day-column.is-holiday { background: var(--q-beige); }
+.day-column.today { outline: 2px solid var(--qv-accent); }
+.day-column.today .day-header, .day-column.today .day-num { color: var(--q-off-black) !important; }
+.day-item { background: var(--q-off-white); }
+.day-item:hover { background: var(--q-beige); }
+.day-item .di-content-toggle, .calendar-item .item-content-toggle { text-decoration: underline; text-underline-offset: 3px; }
+.modal-overlay { background: rgba(35,34,34,.5); }
+.modal-actions, .pool-theme-header, .quarter-month-header, .day-header { border-color: var(--qv-rule); }
+
+/* restjes: maanden, weken, schakelaars, matrixlabels */
+.header-right .btn { white-space: nowrap; }
+.month-btn, .week-label, .view-toggle-btn, .lang-btn, .platform-filter-btn, .btn-edit-platform, .form-group label, .stat-card .stat-label,
+.platform-card .platform-type, .relevance-badge, .partner-badge, .event-date-block .event-month, .targeting-row span, .platform-targeting summary,
+#mediaChecklistPanel .media-group-label { text-transform: none; letter-spacing: normal; }
+.month-btn { border-color: var(--qv-rule); font-size: 0.8rem; }
+.month-btn.active { background: var(--q-off-black); border-color: var(--q-off-black); color: var(--q-off-white); }
+.month-btn.in-range { border-color: var(--q-off-black); color: var(--q-off-black); }
+.week-label { font-size: 0.85rem; font-weight: 500; color: var(--q-brown); }
+.view-toggle-btn, .lang-btn { font-weight: 500; }
+.platform-filter-btn.active { background: var(--q-off-black); border-color: var(--q-off-black); color: var(--q-off-white); }
+.form-group label { font-size: 0.8rem; font-weight: 500; }
+.stat-card { border: 1px solid var(--qv-rule); }
+.stat-card .stat-value { font-weight: 400; letter-spacing: -0.02em; }
+.stat-card .stat-label { font-size: 0.75rem; font-weight: 500; }
+.matrix-tag.row-proof, .matrix-overview-grid .moc.row-label.row-proof { background: #5E5C58; color: #F4F3F0; }
+.matrix-tag.row-promotion, .matrix-overview-grid .moc.row-label.row-promotion { background: #0A0A0A; color: #F4F3F0; }
+.matrix-hint.row-proof, .matrix-overview-grid .moc.cell-proof { border-color: #5E5C58; }
+.matrix-hint.row-promotion, .matrix-overview-grid .moc.cell-promotion { border-color: #0A0A0A; }
+.link-badge.li { background: #0A0A0A; }
+.link-badge.hs { color: #232222; }
+.relevance-hoog .relevance-badge { background: var(--q-off-black); color: var(--q-off-white); }
+.platform-card { border-top: 1px solid var(--qv-rule); border-right: 1px solid var(--qv-rule); border-bottom: 1px solid var(--qv-rule); }
+.platform-card.relevance-hoog { border-left-color: var(--q-off-black); }
+.event-card { border-top: 1px solid var(--qv-rule); border-right: 1px solid var(--qv-rule); border-bottom: 1px solid var(--qv-rule); }
+.event-date-block .event-day { font-weight: 400; }
 </style>
 </head>
 <body>
 <!-- Password gate — hidden by Firebase module once auth is stored, shown otherwise -->
-<div id="authGate" style="display:flex;position:fixed;inset:0;background:#F4F4F4;z-index:9999;align-items:center;justify-content:center;padding:20px;font-family:'Host Grotesk',Arial,sans-serif;">
-  <div style="max-width:420px;width:100%;background:#FFF;padding:40px 32px;border-radius:12px;text-align:center;box-shadow:0 4px 24px rgba(0,0,0,0.06);">
-    <div style="font-weight:600;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#91877A;margin-bottom:8px;">Qvantum Content Kalender</div>
-    <h2 style="font-weight:400;font-size:22px;color:#232222;margin:0 0 24px;">Team toegang</h2>
-    <input type="password" id="gatePassword" placeholder="Wachtwoord" style="width:100%;padding:12px 14px;border:1px solid #E5E6DF;border-radius:8px;font-family:inherit;font-size:15px;margin-bottom:10px;box-sizing:border-box;" autocomplete="current-password">
-    <div id="gateError" style="color:#C41230;font-size:12px;min-height:16px;margin-bottom:12px;line-height:1.4;"></div>
-    <button id="gateBtn" style="width:100%;padding:12px;background:#002656;color:#fff;border:none;border-radius:8px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;">Verder</button>
-    <div id="gateStatus" style="margin-top:20px;font-size:11px;color:#91877A;line-height:1.5;">Vraag het wachtwoord aan Viktor. Op deze browser onthouden we het na de eerste keer.</div>
+<div id="authGate" style="display:flex;position:fixed;inset:0;background:#F4F3F0;z-index:9999;align-items:center;justify-content:center;padding:20px;font-family:'Host Grotesk',Arial,sans-serif;">
+  <div style="max-width:420px;width:100%;background:#FFF;padding:40px 32px;border-radius:8px;text-align:center;border:1px solid rgba(10,10,10,.14);">
+    <div style="font-weight:500;font-size:14px;color:#5E5C58;margin-bottom:8px;">Qvantum Content Kalender</div>
+    <h2 style="font-weight:400;font-size:22px;color:#0A0A0A;letter-spacing:-0.02em;margin:0 0 24px;">Team toegang</h2>
+    <input type="password" id="gatePassword" placeholder="Wachtwoord" style="width:100%;padding:12px 14px;border:1px solid rgba(10,10,10,.14);border-radius:6px;font-family:inherit;font-size:15px;margin-bottom:10px;box-sizing:border-box;" autocomplete="current-password">
+    <div id="gateError" style="color:#B42318;font-size:12px;min-height:16px;margin-bottom:12px;line-height:1.4;"></div>
+    <button id="gateBtn" style="width:100%;padding:12px;background:#0A0A0A;color:#F4F3F0;border:none;border-radius:999px;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;">Verder</button>
+    <div id="gateStatus" style="margin-top:20px;font-size:13px;color:#5E5C58;line-height:1.5;">Vraag het wachtwoord aan Viktor. Op deze browser onthouden we het na de eerste keer.</div>
   </div>
 </div>
 <div class="app">
@@ -1400,7 +1521,7 @@ function monthLabel(m) { return (MONTH_ABBR[lang] || MONTH_ABBR.nl)[m.month] + '
 const KANALEN = ['LinkedIn — Viktor de Haan','LinkedIn — Qvantum Nederland','LinkedIn — Mark Vellinga','LinkedIn — Koen Pape','LinkedIn — Pascal Boy','LinkedIn — Sebastiaan Rietveld','HubSpot — Nieuwsbrief / email','HubSpot — Blog','Vakpublicaties (extern)','Beurzen & events','Website qvantum.com'];
 const DAY_NAMES = ['Zo','Ma','Di','Wo','Do','Vr','Za'];
 const DAY_NAMES_FULL = ['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
-const TYPE_COLORS = { 'LinkedIn post':'#91877A', 'Case study':'#5A9E6F', 'Rondetafel':'#6B5B95', 'Artikel':'#002656', 'Nieuwsbrief':'#3164FD', 'Beurs / event':'#FF8D5A', 'Webinar':'#4AA1FF', 'Vakpublicatie':'#C41230', 'Website':'#BBA84F' };
+const TYPE_COLORS = { 'LinkedIn post':'#8C8A86', 'Case study':'#5A9E6F', 'Rondetafel':'#6B5B95', 'Artikel':'#002656', 'Nieuwsbrief':'#3164FD', 'Beurs / event':'#FF8D5A', 'Webinar':'#4AA1FF', 'Vakpublicatie':'#C41230', 'Website':'#BBA84F' };
 
 const _today = new Date();
 const _todayKey = `${_today.getFullYear()}-${String(_today.getMonth() + 1).padStart(2, '0')}`;
@@ -2123,7 +2244,7 @@ function renderPool() {
       </div>
       <div class="pool-grid">`;
     arr.forEach(item => {
-      const tc = TYPE_COLORS[item.type] || '#91877A';
+      const tc = TYPE_COLORS[item.type] || '#8C8A86';
       html += `<div class="pool-card" style="border-left-color:${tc}" onclick="openModal(${item.id})">
         <div class="pc-type">${esc(tv('type', item.type))}</div>
         <div class="pc-title">${esc(itemTitle(item))}${nlFlagHtml(item)}</div>
@@ -2306,7 +2427,7 @@ function renderWeekBlocks(weeks, itemsByDate, spanItems) {
         html += isWeekend ? '' : `<div class="day-empty">—</div>`;
       } else {
         dayItems.forEach(item => {
-          const tc = TYPE_COLORS[item.type] || '#91877A';
+          const tc = TYPE_COLORS[item.type] || '#8C8A86';
           const sc = statusClass(item.status);
           const hasContent = item.content && item.content.trim();
           if (isWeekend) {
@@ -2373,7 +2494,7 @@ function renderCardView(container, filtered, opts) {
 }
 
 function renderCardItem(item) {
-    const tc = TYPE_COLORS[item.type] || '#91877A';
+    const tc = TYPE_COLORS[item.type] || '#8C8A86';
     const sc = statusClass(item.status);
     const d = new Date(item.datum);
     const loc = lang === 'nl' ? 'nl-NL' : 'en-GB';

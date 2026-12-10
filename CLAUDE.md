@@ -27,13 +27,24 @@ Dit is bewust een single-file app. Alle logica, styling en data zitten in één 
 - Als functionaliteit overlapt met het LinkedIn dashboard: vraag eerst of het hier of daar thuishoort
 
 ## Qvantum brand toepassing
-- **Primaire kleur:** Brown #91877A (headings, accenten, navigatie)
-- **Tekst:** Off-black #232222
-- **Achtergronden:** Off-white #F4F4F4, Beige #E5E6DF, White #FFFFFF
-- **Accent (sparingly):** Navy #002656, Blue #3164FD
-- **Font:** Host Grotesk (Regular 400, Medium 500, SemiBold 600, Bold 700)
-- **Geen italics.** Gebruik font weight of kleur voor nadruk
-- Referentie: de `qvantum-brand-guidelines` skill in Claude voor volledige specificaties
+Sinds 10 dec 2026 volgt de kalender de stijl van de nieuwe HQ-website. Het blok "HQ-WEBSITESTIJL" staat onderaan de `<style>` en overschrijft de oude bruine stijl via de `:root`-variabelen. Pas dat blok aan, niet de oude regels erboven. Bron van de tokens: `werkmap/outputs/huisstijllaag-hq/laag/theme/qvantum-nl/css/qv-tokens.css`.
+- **Kleuren:**
+  - inkt #0A0A0A en donker #232222;
+  - papier #F4F3F0, podium #E9E7E2 en #DFDCD6;
+  - grijs #5E5C58;
+  - lijnen rgba(10,10,10,.14).
+- **Accent:** oranje #FF8D5A, altijd effen, met tekst #232222. Nooit doorschijnend.
+- **Knoppen:**
+  - pil (999px) met een rand van 1px inkt;
+  - primair = inkt, bij hover oranje met tekst #232222;
+  - `.btn-accent` = oranje.
+- **Koppen en labels:**
+  - koppen gewicht 400 met letterafstand -.03em;
+  - labels zonder hoofdletters;
+  - geen schaduwen, radius 8px (klein 6px).
+- **Font:** Host Grotesk. **Geen italics.**
+- **Laat de logokleuren ongemoeid** (#14110C, #C41230, #002656): dat is het echte logo.
+- **Kleurstreep per type:** `TYPE_COLORS` in de JS; LinkedIn post en de fallback zijn #8C8A86.
 
 ## Content planning context
 De kalender dekt de volgende contentkanalen voor Qvantum:
